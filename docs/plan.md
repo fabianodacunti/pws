@@ -54,11 +54,11 @@ The proof of concept deliberately does not follow the requirements: it exists to
 
 ### 2 Sensor libraries
 
-Each library has a portable C99 core, an ESP-IDF port, packaging as an ESP-IDF component and a bench test report. One work package per library keeps all packages at a similar size.
+Each library has a portable C99 core, a platform adapter (ESP-IDF first), packaging as an ESP-IDF component and a bench test report. One work package per library keeps all packages at a similar size.
 
 | Code | Work package | Result | Requirements |
 |---|---|---|---|
-| 2.1 | Library template | Template repository, defined from the first library developed | NFR-MNT-02, NFR-MNT-03 |
+| 2.1 | Library model | Reference skeleton and checks that every sensor library follows, defined with the first library developed | NFR-MNT-02, NFR-MNT-03 |
 | 2.2 | Temperature and humidity sensor library | SHT4x | FR-MEA-01, 02 |
 | 2.3 | Pressure sensor library | BMP390 | FR-MEA-03 |
 | 2.4 | Light sensor library | VEML7700 | FR-MEA-07 |
@@ -67,6 +67,9 @@ Each library has a portable C99 core, an ESP-IDF port, packaging as an ESP-IDF c
 | 2.7 | Wind and rain sensors library | A single library with three modules: anemometer, wind vane and rain gauge | FR-MEA-04 to 06, FR-SMP-11 |
 | 2.8 | Particulate matter sensor library | SPS30 or PMS5003 (to be decided) | FR-MEA-09, FR-SMP-10 |
 | 2.9 | Lightning sensor library | AS3935 | FR-MEA-10, FR-MEA-11 |
+| 2.10 | ESP-IDF adapter | Component with the platform functions the libraries ask for (I2C and SPI transfer, delay, clock) | NFR-MNT-02 |
+
+Libraries are written in this order, which differs from the numbering: 2.10 (adapter), 2.3 (BMP390), 2.2 (SHT4x), 2.4 (VEML7700), 2.5 (LTR390), 2.6 (DS3231), then 2.8 (SPS30 or PMS5003), 2.9 (AS3935) and 2.7 (wind and rain). Each library is first exercised against a fake chip on the PC and then validated on the bench.
 
 ### 3 Main firmware
 
@@ -140,7 +143,7 @@ At the end of each milestone, `dev` is merged into `main` and tagged with the re
 | Milestone | Name | Deliverables (WBS packages) | Completion criterion | Release |
 |---|---|---|---|---|
 | MS1 | Proof of concept and planning | 1.1 to 1.4; 4.1, 4.3; 7.1, 7.4 | Proof of concept runs and is tagged; requirements, plan, block diagram and bill of materials published | `v0.1.0` |
-| MS2 | Architecture and I2C libraries | 2.1 to 2.6; 3.1; 6.1 (I2C sensors and RTC) | Library template ready; I2C and RTC libraries published and tested; architecture documented | `v0.2.0` |
+| MS2 | Architecture and I2C libraries | 2.1 to 2.6 and 2.10; 3.1; 6.1 (I2C sensors and RTC) | Library model ready; I2C and RTC libraries published and tested; architecture documented | `v0.2.0` |
 | MS3 | Wind, rain, particulate matter and lightning | 2.7 to 2.9; 6.1 (these sensors) | Libraries published and bench tested | `v0.3.0` |
 | MS4 | Complete station on the bench | 3.2 to 3.11; 4.2, 4.4; 7.2 | Complete firmware running on the bench with all sensors, meeting the requirements that can be verified on the bench | `v0.4.0` |
 | MS5 | Station installed | 4.5; 5.1 to 5.4 | Station assembled and running at its final site | `v0.5.0` |
