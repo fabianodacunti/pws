@@ -72,14 +72,14 @@
 <text x="840.0" y="372.0" font-size="13" font-weight="bold" fill="#633806" text-anchor="middle">SD card</text>
 <text x="840.0" y="389.0" font-size="11" font-weight="normal" fill="#854F0B" text-anchor="middle">Records and resending</text>
 <rect x="760" y="420" width="160" height="50" rx="6" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="1"/>
-<text x="840.0" y="442.0" font-size="13" font-weight="bold" fill="#2C2C2A" text-anchor="middle">RGB LED</text>
-<text x="840.0" y="459.0" font-size="11" font-weight="normal" fill="#5F5E5A" text-anchor="middle">Status indication</text>
+<text x="840.0" y="442.0" font-size="13" font-weight="bold" fill="#2C2C2A" text-anchor="middle">Status LED</text>
+<text x="840.0" y="459.0" font-size="11" font-weight="normal" fill="#5F5E5A" text-anchor="middle">Heartbeat and errors</text>
 <rect x="960" y="440" width="160" height="50" rx="6" fill="#FAECE7" stroke="#993C1D" stroke-width="1"/>
 <text x="1040.0" y="462.0" font-size="13" font-weight="bold" fill="#712B13" text-anchor="middle">Power supply</text>
 <text x="1040.0" y="479.0" font-size="11" font-weight="normal" fill="#993C1D" text-anchor="middle">AC-DC converter</text>
 <rect x="480" y="500" width="180" height="50" rx="6" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="1"/>
 <text x="570.0" y="522.0" font-size="13" font-weight="bold" fill="#2C2C2A" text-anchor="middle">Button</text>
-<text x="570.0" y="539.0" font-size="11" font-weight="normal" fill="#5F5E5A" text-anchor="middle">Factory reset</text>
+<text x="570.0" y="539.0" font-size="11" font-weight="normal" fill="#5F5E5A" text-anchor="middle">Reset and actions</text>
 <rect x="1260" y="440" width="140" height="50" rx="6" fill="#FAECE7" stroke="#993C1D" stroke-width="1"/>
 <text x="1330.0" y="462.0" font-size="13" font-weight="bold" fill="#712B13" text-anchor="middle">Mains</text>
 <text x="1330.0" y="479.0" font-size="11" font-weight="normal" fill="#993C1D" text-anchor="middle">Wall outlet</text>

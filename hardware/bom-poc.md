@@ -1,6 +1,6 @@
 # Bill of materials: proof of concept
 
-What it takes to build the proof of concept (`poc/`): an ESP32-S3 board and four I2C sensor modules, read in a loop and shown in a terminal dashboard. It is a subset of the [bill of materials](bom.md) of the complete station, and uses the same item IDs (`B-xx`). As there, suppliers and prices are left out.
+What it takes to build the proof of concept (`poc/`): an ESP32-S3 board and four I2C sensor modules, read in a loop and shown in a terminal dashboard. It is a subset of the [bill of materials](bom.md) of the complete station (package 1 there), and uses the same item IDs (`B-xx`). As there, suppliers and prices are left out.
 
 ## Parts
 

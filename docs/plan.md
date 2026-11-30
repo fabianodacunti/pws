@@ -83,9 +83,9 @@ Libraries are written in this order, which differs from the numbering: 2.10 (ada
 | 3.6 | MQTT and Home Assistant | Publishing, LWT, discovery, late data resending | FR-MQT, NFR-REL-05 |
 | 3.7 | External services | Uploads to Weather Underground and Windy | FR-EXT |
 | 3.8 | Web page and API | Pages in LittleFS, charts, JSON API, Portuguese and English | FR-WEB, NFR-USE, NFR-PRF-02, 03, 05 |
-| 3.9 | Configuration | Settings in NVS, configuration view, factory reset, export and import | FR-CFG |
+| 3.9 | Configuration | Settings in NVS, configuration view, factory reset (button and web page), button actions, export and import | FR-CFG |
 | 3.10 | Firmware update (OTA) | OTA from the web page, automatic rollback | FR-OTA, NFR-RES-01 |
-| 3.11 | Diagnostics | Sensor status, system information, serial log, status LED, automatic restart | FR-DIA, NFR-REL-04, 06 |
+| 3.11 | Diagnostics | Sensor status, system information, serial log, heartbeat and error-code LED, automatic restart | FR-DIA, NFR-REL-04, 06 |
 
 ### 4 Hardware
 
