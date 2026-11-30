@@ -96,7 +96,7 @@ Values marked *(to be confirmed)* still need to be checked against primary sourc
 |---|---|---|---|
 | FR-NET-01 | The station shall connect to a configured Wi-Fi network. | E | D |
 | FR-NET-02 | The station shall reconnect automatically when Wi-Fi drops. | E | T |
-| FR-NET-03 | With no network configured, or if the configured network is not found for 5 min, the station shall start its own access point with a page to configure Wi-Fi, while still trying the configured network. | E | D |
+| FR-NET-03 | With no network configured, if the configured network is not found for 5 min, or when requested with the button (FR-CFG-11), the station shall start its own access point with a page to configure Wi-Fi, while still trying the configured network. | E | D |
 | FR-NET-04 | The station shall be reachable on the local network by name (e.g. `pws.local`, via mDNS). | D | D |
 
 ### 1.7 MQTT and Home Assistant (FR-MQT)
@@ -149,8 +149,10 @@ Values marked *(to be confirmed)* still need to be checked against primary sourc
 | FR-CFG-06 | It shall be possible to set the time zone used by the web page. | E | T |
 | FR-CFG-07 | It shall be possible to set the wind and rain sensors factors and the wind vane alignment to north. | E | T |
 | FR-CFG-08 | It shall be possible to apply a correction (offset) to each quantity, for adjustments after field validation. | D | T |
-| FR-CFG-09 | It shall be possible to restore factory settings both with a physical button and from the web page. | E | T |
+| FR-CFG-09 | It shall be possible to restore factory settings both with the external button, held for more than 5 s, and from the web page. | E | T |
 | FR-CFG-10 | It shall be possible to export and import the configuration (JSON file). | D | T |
+| FR-CFG-11 | A short press of the external button shall start the configuration access point (FR-NET-03) at any time. The press patterns that select each short-press action (FR-CFG-12) will be defined in the firmware design. | E | T |
+| FR-CFG-12 | A short press of the external button shall also publish the current values to MQTT immediately, without changing the interval records (FR-LOG) or the upload interval of the external services (FR-EXT-06). | D | T |
 
 ### 1.11 Firmware update (FR-OTA)
 
@@ -169,7 +171,8 @@ Values marked *(to be confirmed)* still need to be checked against primary sourc
 | FR-DIA-02 | A failure in one sensor shall not prevent the others from being read and published. | E | T |
 | FR-DIA-03 | The station shall report: uptime, last reset reason, Wi-Fi signal strength, free SD card space, last time synchronization, and records pending upload. | E | D |
 | FR-DIA-04 | The station shall output log messages on the serial port. | E | D |
-| FR-DIA-05 | The station shall use the board's RGB LED as a status LED (the states shown will be defined in the firmware design). | D | D |
+| FR-DIA-05 | The station shall have a status LED visible from outside the enclosure, which blinks as a heartbeat while the station is running. | E | D |
+| FR-DIA-06 | The status LED shall indicate an error by a number of blinks that identifies it (the codes will be defined in the firmware design and documented). | E | D |
 
 ---
 
@@ -216,6 +219,7 @@ Reference: each sensor's specification. The figures below are typical datasheet 
 | NFR-ENV-03 | The electronics shall operate within the temperature range expected inside the enclosure, from -5 to 70 °C (operating limits of each component to be confirmed). | E | A |
 | NFR-ENV-04 | External cables shall enter the enclosure through cable glands, keeping it sealed. | E | I |
 | NFR-ENV-05 | The installation shall consider surge protection and mast grounding (applicable recommendations to be confirmed). | D | I |
+| NFR-ENV-06 | The external button and the status LED shall keep the IP65 rating of the enclosure. | E | I |
 
 ### 2.5 Power (NFR-PWR)
 
