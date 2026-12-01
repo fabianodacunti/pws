@@ -67,7 +67,7 @@ Each library has a portable C99 core, a platform adapter (ESP-IDF first), packag
 | 2.7 | Wind and rain sensors library | A single library with three modules: anemometer, wind vane and rain gauge | FR-MEA-04 to 06, FR-SMP-11 |
 | 2.8 | Particulate matter sensor library | SPS30 or PMS5003 (to be decided) | FR-MEA-09, FR-SMP-10 |
 | 2.9 | Lightning sensor library | AS3935 | FR-MEA-10, FR-MEA-11 |
-| 2.10 | ESP-IDF adapter | Component with the platform functions the libraries ask for (I2C and SPI transfer, delay, clock) | NFR-MNT-02 |
+| 2.10 | ESP-IDF adapter | Component with the platform functions the libraries ask for (I2C and SPI transfer, ADC in millivolts, delay, clock) | NFR-MNT-02 |
 
 Libraries are written in this order, which differs from the numbering: 2.10 (adapter), 2.3 (BMP390), 2.2 (SHT4x), 2.4 (VEML7700), 2.5 (LTR390), 2.6 (DS3231), then 2.8 (SPS30 or PMS5003), 2.9 (AS3935) and 2.7 (wind and rain). Each library is first exercised against a fake chip on the PC and then validated on the bench.
 
