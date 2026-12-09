@@ -80,6 +80,7 @@ Values marked *(to be confirmed)* still need to be checked against primary sourc
 | FR-TIM-05 | Each record timestamp shall mark the **end** of the interval it summarizes (the 12:05 record covers 12:00 to 12:05). | E | I |
 | FR-TIM-06 | Publishing intervals shall be aligned to the clock (e.g. 12:00, 12:05, 12:10), not to the moment the station started. | E | T |
 | FR-TIM-07 | While the time has never been set (RTC without valid time and no network), the station shall not write or publish records; current values remain available on the web page. | E | T |
+| FR-TIM-08 | When NTP is unavailable, the web page (including the setup access point page) shall let the user set the station time from the device that opened it; the station shall set the system clock and the RTC, and the next NTP sync takes precedence. | D | T |
 
 ### 1.5 Data logging (FR-LOG)
 
