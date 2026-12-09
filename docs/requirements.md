@@ -64,6 +64,10 @@ Values marked *(to be confirmed)* still need to be checked against primary sourc
 | FR-SMP-10 | The particulate matter sensor shall run in duty cycles (on only part of the time) to extend its lifetime (per manufacturer recommendation, to be confirmed). | D | T |
 | FR-SMP-11 | The anemometer and rain gauge conversion factors and the wind vane lookup table shall be configurable. | E | T |
 | FR-SMP-12 | For each interval, the station shall report the number of lightning strikes and the estimated distance of the closest one. | D | A |
+| FR-SMP-13 | For each interval, the station shall compute mean and maximum illuminance. | E | A |
+| FR-SMP-14 | For each interval, the station shall compute mean and maximum UV index. | D | A |
+| FR-SMP-15 | For each interval, the station shall compute the mean PM1.0, PM2.5 and PM10 concentrations. | D | A |
+| FR-SMP-16 | A quantity shall be computed from the valid readings of the interval only if they are at least half of the expected readings; otherwise its value shall be empty. | E | T |
 
 ### 1.4 Time (FR-TIM)
 
@@ -75,7 +79,7 @@ Values marked *(to be confirmed)* still need to be checked against primary sourc
 | FR-TIM-04 | All stored and transmitted timestamps shall be in UTC. | E | I |
 | FR-TIM-05 | Each record timestamp shall mark the **end** of the interval it summarizes (the 12:05 record covers 12:00 to 12:05). | E | I |
 | FR-TIM-06 | Publishing intervals shall be aligned to the clock (e.g. 12:00, 12:05, 12:10), not to the moment the station started. | E | T |
-| FR-TIM-07 | If the time has never been set (RTC without battery and no network), records shall be flagged as "time not reliable". | E | T |
+| FR-TIM-07 | While the time has never been set (RTC without valid time and no network), the station shall not write or publish records; current values remain available on the web page. | E | T |
 
 ### 1.5 Data logging (FR-LOG)
 
@@ -86,9 +90,11 @@ Values marked *(to be confirmed)* still need to be checked against primary sourc
 | FR-LOG-03 | Records shall be written to CSV files, one file per day (UTC date). | E | I |
 | FR-LOG-04 | Each record shall contain the UTC timestamp, all quantities of the interval, and a validity indicator per quantity (missing or failed sensor = empty value). | E | I |
 | FR-LOG-05 | When the card is full, the station shall delete the oldest files and keep logging (circular logging). | E | T |
-| FR-LOG-06 | Without an SD card, the station shall keep measuring and publishing, and report the missing card in its status. | E | T |
+| FR-LOG-06 | Without an SD card, the station shall keep measuring and publishing (records go straight to publishing, with no later resending), and report the missing card in its status. | E | T |
 | FR-LOG-07 | The station shall keep track of records not yet sent to MQTT, for later resending (FR-MQT-06). | E | T |
 | FR-LOG-08 | The station shall also write a copy of the records as JSON Lines (one JSON object per line), with exactly the same content as the CSV and the same file layout. | D | I |
+| FR-LOG-09 | Data files shall have a fixed first column with the format version, a header line, comma-separated columns, a dot as decimal separator and ISO 8601 UTC timestamps. | E | I |
+| FR-LOG-10 | The station shall write an event log to the SD card (sensor failure and recovery, configuration change, restart, clock set, card inserted), one file per month. | D | T |
 
 ### 1.6 Network (FR-NET)
 
