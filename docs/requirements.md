@@ -63,7 +63,7 @@ Values marked *(to be confirmed)* still need to be checked against primary sourc
 | FR-SMP-09 | For each interval, the station shall report the rain amount in that interval. | E | A |
 | FR-SMP-10 | The particulate matter sensor shall run in duty cycles (on only part of the time) to extend its lifetime (per manufacturer recommendation, to be confirmed). | D | T |
 | FR-SMP-11 | The anemometer and rain gauge conversion factors and the wind vane lookup table shall be configurable. | E | T |
-| FR-SMP-12 | For each interval, the station shall report the number of lightning strikes and the estimated distance of the closest one. | D | A |
+| FR-SMP-12 | For each interval, the station shall report the number of lightning strikes and the smallest estimated distance to the storm (the sensor estimates the distance to the leading edge of the storm, not to each strike; storm overhead = 0 km). | D | A |
 | FR-SMP-13 | For each interval, the station shall compute mean and maximum illuminance. | E | A |
 | FR-SMP-14 | For each interval, the station shall compute mean and maximum UV index. | D | A |
 | FR-SMP-15 | For each interval, the station shall compute the mean PM1.0, PM2.5 and PM10 concentrations. | D | A |
