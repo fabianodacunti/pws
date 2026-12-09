@@ -102,9 +102,13 @@ Values marked *(to be confirmed)* still need to be checked against primary sourc
 | ID | Requirement | Pri. | Ver. |
 |---|---|---|---|
 | FR-NET-01 | The station shall connect to a configured Wi-Fi network. | E | D |
-| FR-NET-02 | The station shall reconnect automatically when Wi-Fi drops. | E | T |
+| FR-NET-02 | The station shall reconnect automatically when Wi-Fi drops, retrying at increasing intervals up to 1 min, indefinitely, without restarting; measuring and logging continue meanwhile. | E | T |
 | FR-NET-03 | With no network configured, if the configured network is not found for 5 min, or when requested with the button (FR-CFG-11), the station shall start its own access point with a page to configure Wi-Fi, while still trying the configured network. | E | D |
 | FR-NET-04 | The station shall be reachable on the local network by name (e.g. `pws.local`, via mDNS). | D | D |
+| FR-NET-05 | The station shall have an identifier, by default `pws-` followed by the last 3 bytes of the MAC address (e.g. `pws-a1b2c3`), configurable, used as the access point name, the mDNS name and the MQTT `<station id>`. | E | I |
+| FR-NET-06 | The configuration access point shall be open (no password; protection is a later phase) and shall close after 10 min with no client connected, or when the station is connected to the configured network with no client connected and no configuration in progress. | E | T |
+| FR-NET-07 | Through the access point, the station shall serve the full web page (current values, status, charts and configuration). | E | T |
+| FR-NET-08 | The access point shall act as a captive portal, so that the page opens automatically on the connected device. | D | T |
 
 ### 1.7 MQTT and Home Assistant (FR-MQT)
 
@@ -179,7 +183,8 @@ Values marked *(to be confirmed)* still need to be checked against primary sourc
 | FR-DIA-03 | The station shall report: uptime, last reset reason, Wi-Fi signal strength, free SD card space, last time synchronization, and records pending upload. | E | D |
 | FR-DIA-04 | The station shall output log messages on the serial port. | E | D |
 | FR-DIA-05 | The station shall have a status LED visible from outside the enclosure, which blinks as a heartbeat while the station is running. | E | D |
-| FR-DIA-06 | The status LED shall indicate an error by a number of blinks that identifies it (the codes will be defined in the firmware design and documented). | E | D |
+| FR-DIA-06 | The status LED shall indicate an error by a number of blinks that identifies it (the codes will be defined in the firmware design and documented; provisional: 2 = no Wi-Fi, 3 = Wi-Fi but no MQTT broker). | E | D |
+| FR-DIA-07 | While the configuration access point is open, the status LED heartbeat shall be a double blink instead of a single one. | E | D |
 
 ---
 
