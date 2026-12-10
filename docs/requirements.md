@@ -138,15 +138,17 @@ Values marked *(to be confirmed)* still need to be checked against primary sourc
 | ID | Requirement | Pri. | Ver. |
 |---|---|---|---|
 | FR-WEB-01 | The station shall serve a web page with the current values of all quantities. | E | D |
-| FR-WEB-02 | The page shall show 24 h, 7-day and 30-day charts, built from the SD card records. | E | D |
+| FR-WEB-02 | The page shall show 24 h, 7-day and 30-day charts, built from the SD card records; the station shall group them before sending (24 h: every record; 7 days: 30 min averages; 30 days: 2 h averages). | E | D |
 | FR-WEB-03 | The page shall show times in the local time zone (configurable), while data stays in UTC. | E | T |
 | FR-WEB-04 | The page shall show the daily minimums and maximums and the daily rain total. | E | D |
 | FR-WEB-05 | The page shall show a wind rose or a wind direction indicator. | D | D |
 | FR-WEB-06 | The page shall have a station status view (see FR-DIA). | E | D |
 | FR-WEB-07 | The page shall have a configuration view (see FR-CFG). | E | D |
-| FR-WEB-08 | The station shall provide a JSON API with current values, history by period, and status. | E | T |
+| FR-WEB-08 | The station shall provide a JSON API: `/api/current` (latest record, same format as the data record, plus live values), `/api/history?period=24h\|7d\|30d`, `/api/status` and `/api/config`. | E | T |
 | FR-WEB-09 | The page shall allow downloading the data files from the SD card. | D | D |
 | FR-WEB-10 | The page shall refresh the current values automatically, without reloading, every 10 s. | E | D |
+| FR-WEB-11 | The page shall be organized in four views: Now (default), Charts, Status and Configuration. | E | D |
+| FR-WEB-12 | All page files (including the chart library) shall be stored on the station, gzip-compressed, so the page works without internet access (e.g. through the access point). | E | I |
 
 ### 1.10 Configuration (FR-CFG)
 
