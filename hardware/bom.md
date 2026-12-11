@@ -47,7 +47,7 @@ The UV module (B-43) is in package 1 because the proof of concept uses it, but i
 | B-17 | Short I2C cables | 6 | Qwiic / STEMMA QT cables | Wires with Dupont connectors or terminal blocks | E | yes | 1 | Connect the I2C modules inside the enclosure. |
 | B-18 | Silica gel packs | 2 | Desiccant packs | — | E | no | 2 | Reduce humidity inside the enclosure; replace during maintenance. |
 | B-19 | Mains power cable | 1 | Outdoor-rated cable with plug, length to be defined with the installation | — | E | no | 2 | Enters through the power cable gland (B-13). A circuit with a breaker and a residual-current device is recommended (applicable standard to be confirmed). |
-| B-20 | Status LED | 1 | 5 mm addressable RGB LED (WS2812-compatible) in a sealed panel holder | Common-cathode RGB LED with three series resistors (three GPIOs) | E | no | 2 | FR-DIA-05 to FR-DIA-07: green heartbeat, blue with the access point open, yellow for network problems, red for station problems. Driven by one GPIO. Mounted through a sealed hole in the enclosure wall (NFR-ENV-06), facing down or shielded from the sun. |
+| B-20 | Status LED | 1 | 5 mm common-cathode RGB LED in a sealed panel holder, with three series resistors (values to be calculated) | Addressable RGB LED (one GPIO, needs a driver component and attention to the data voltage level) | E | no | 2 | FR-DIA-05 to FR-DIA-07: green heartbeat, blue with the access point open, yellow (red + green) for network problems, red for station problems. Driven by three GPIOs with PWM (LEDC). Mounted through a sealed hole in the enclosure wall (NFR-ENV-06), facing down or shielded from the sun. |
 
 ## Radiation shield
 
