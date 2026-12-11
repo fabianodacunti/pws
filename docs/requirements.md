@@ -81,6 +81,7 @@ Values marked *(to be confirmed)* still need to be checked against primary sourc
 | FR-TIM-06 | Publishing intervals shall be aligned to the clock (e.g. 12:00, 12:05, 12:10), not to the moment the station started. | E | T |
 | FR-TIM-07 | While the time has never been set (RTC without valid time and no network), the station shall not write or publish records; current values remain available on the web page. | E | T |
 | FR-TIM-08 | When NTP is unavailable, the web page (including the setup access point page) shall let the user set the station time from the device that opened it; the station shall set the system clock and the RTC, and the next NTP sync takes precedence. | D | T |
+| FR-TIM-09 | The first, incomplete interval after startup, or after a change of the publishing interval, shall be discarded; records start at the next clock-aligned boundary, so every record covers the same length of time. | E | T |
 
 ### 1.5 Data logging (FR-LOG)
 
@@ -91,7 +92,7 @@ Values marked *(to be confirmed)* still need to be checked against primary sourc
 | FR-LOG-03 | Records shall be written to CSV files, one file per day (UTC date). | E | I |
 | FR-LOG-04 | Each record shall contain the UTC timestamp, all quantities of the interval, and a validity indicator per quantity (missing or failed sensor = empty value). | E | I |
 | FR-LOG-05 | When the card is full, the station shall delete the oldest files and keep logging (circular logging). | E | T |
-| FR-LOG-06 | Without an SD card, the station shall keep measuring and publishing (records go straight to publishing, with no later resending), and report the missing card in its status. | E | T |
+| FR-LOG-06 | Without an SD card, or if the card fails, the station shall keep measuring and publishing (records go straight to publishing, with no later resending), report the problem in its status, and try to mount the card again every 1 min. | E | T |
 | FR-LOG-07 | The station shall keep track of records not yet sent to MQTT, for later resending (FR-MQT-06). | E | T |
 | FR-LOG-08 | The station shall also write a copy of the records as JSON Lines (one JSON object per line), with exactly the same content as the CSV and the same file layout. | D | I |
 | FR-LOG-09 | Data files shall have a fixed first column with the format version, a header line, comma-separated columns, a dot as decimal separator and ISO 8601 UTC timestamps. | E | I |
@@ -185,9 +186,9 @@ Values marked *(to be confirmed)* still need to be checked against primary sourc
 | FR-DIA-02 | A failure in one sensor shall not prevent the others from being read and published. | E | T |
 | FR-DIA-03 | The station shall report: uptime, last reset reason, Wi-Fi signal strength, free SD card space, last time synchronization, and records pending upload. | E | D |
 | FR-DIA-04 | The station shall output log messages on the serial port. | E | D |
-| FR-DIA-05 | The station shall have a status LED visible from outside the enclosure, which blinks as a heartbeat while the station is running. | E | D |
-| FR-DIA-06 | The status LED shall indicate an error by a number of blinks that identifies it (the codes will be defined in the firmware design and documented; provisional: 2 = no Wi-Fi, 3 = Wi-Fi but no MQTT broker). | E | D |
-| FR-DIA-07 | While the configuration access point is open, the status LED heartbeat shall be a double blink instead of a single one. | E | D |
+| FR-DIA-05 | The station shall have an RGB status LED visible from outside the enclosure, which blinks green as a heartbeat while the station is running. | E | D |
+| FR-DIA-06 | The status LED colour shall indicate the problem category: yellow = network problem (no Wi-Fi or no MQTT broker); red = station problem (SD card, failed sensor, or time never set). Details are shown on the web page status view. Blink patterns may be revised in the firmware design. | E | D |
+| FR-DIA-07 | While the configuration access point is open, the status LED shall blink blue with a double blink. | E | D |
 
 ---
 
@@ -223,7 +224,7 @@ Reference: each sensor's specification. The figures below are typical datasheet 
 | NFR-REL-03 | A power outage shall not corrupt records already written; at most the record in progress may be lost. | E | T |
 | NFR-REL-04 | If the firmware hangs, the station shall restart on its own. | E | T |
 | NFR-REL-05 | A network outage of up to 7 days (about 2,000 records at the default interval) shall not cause data loss: everything stays on the SD card and is resent to MQTT. Card capacity is defined in NFR-RES-02 and in the bill of materials. | E | T |
-| NFR-REL-06 | A sensor that is disconnected and reconnected shall be read again without restarting the station. | D | T |
+| NFR-REL-06 | A sensor that is disconnected and reconnected shall be read again without restarting the station; missing sensors are searched for again every 1 min. | D | T |
 
 ### 2.4 Installation environment (NFR-ENV)
 
