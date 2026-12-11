@@ -166,6 +166,7 @@ Values marked *(to be confirmed)* still need to be checked against primary sourc
 | FR-CFG-10 | It shall be possible to export and import the configuration (JSON file). | D | T |
 | FR-CFG-11 | A short press of the external button shall start the configuration access point (FR-NET-03) at any time. The press patterns that select each short-press action (FR-CFG-12) will be defined in the firmware design. | E | T |
 | FR-CFG-12 | A short press of the external button shall also publish the current values to MQTT immediately, without changing the interval records (FR-LOG) or the upload interval of the external services (FR-EXT-06). | D | T |
+| FR-CFG-13 | It shall be possible to choose the wind speed unit shown on the web page: m/s (default) or km/h. Records, SD card and MQTT always use m/s. | E | T |
 
 ### 1.11 Firmware update (FR-OTA)
 
