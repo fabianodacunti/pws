@@ -189,6 +189,7 @@ Values marked *(to be confirmed)* still need to be checked against primary sourc
 | FR-DIA-05 | The station shall have an RGB status LED visible from outside the enclosure, which blinks green as a heartbeat while the station is running. | E | D |
 | FR-DIA-06 | The status LED colour shall indicate the problem category: yellow = network problem (no Wi-Fi or no MQTT broker); red = station problem (SD card, failed sensor, or time never set). Details are shown on the web page status view. Blink patterns may be revised in the firmware design. | E | D |
 | FR-DIA-07 | While the configuration access point is open, the status LED shall blink blue with a double blink. | E | D |
+| FR-DIA-08 | When the RTC reports that it lost the time (oscillator stop flag), the station shall report in its status that the RTC backup battery may be depleted and should be replaced. | E | T |
 
 ---
 
